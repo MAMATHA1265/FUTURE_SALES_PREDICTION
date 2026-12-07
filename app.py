@@ -30,3 +30,10 @@ st.subheader("Historical Sales Data")
 st.dataframe(sales.head())
 
 st.write("Dataset Shape:", sales.shape)
+# Load predicted future sales
+forecast = pd.read_excel("predicted future sales.xlsx")
+
+st.subheader("Predicted Future Sales")
+st.dataframe(forecast.head())
+
+st.write("Forecast Data Shape:", forecast.shape)
