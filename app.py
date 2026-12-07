@@ -8,7 +8,7 @@ st.title("Future Sales Prediction Dashboard")
 st.write("Analyze historical sales and predicted future sales.")
 
 # Load files
-sales = pd.read_csv("online retail cleaned.csv")
+sales = pd.read_csv("online retail cleaned.zip.zip",compression="zip")
 forecast = pd.read_excel("predicted future sales.xlsx")
 
 st.sidebar.header("Filters")
