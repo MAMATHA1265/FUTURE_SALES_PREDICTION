@@ -9,7 +9,7 @@ st.write("Analyze historical sales and predicted future sales.")
 
 # Load files
 sales = pd.read_csv("Online_Retail_Cleaned.zip.zip",compression="zip")
-forecast = pd.read_excel("predicted future sales.xlsx")
+forecast = pd.read_excel("predicted future sales(2).xlsx")
 
 st.sidebar.header("Filters")
 
