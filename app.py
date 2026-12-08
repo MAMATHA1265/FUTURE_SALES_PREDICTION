@@ -11,7 +11,7 @@ import glob
 
 # Load files
 zip_file = glob.glob("*.zip")[0]
-sales = pd.read_csv(zip_file, compression="zip",encoding="latin1")
+sales = pd.read_csv(zip_file, compression="zip", encoding="latin1", sep=None, engine="python", on_bad_lines="skip")
 forecast = pd.read_excel("Predicted_Future_Sales (2).xlsx")
 
 st.sidebar.header("Filters")
