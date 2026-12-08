@@ -8,10 +8,21 @@ st.title("Future Sales Prediction Dashboard")
 st.write("Analyze historical sales and predicted future sales.")
 
 import glob
+import zipfile
+import io
 
-# Load files
-zip_file = glob.glob("*.zip")[0]
-sales = pd.read_csv(zip_file, compression="zip", encoding="latin1", sep=None, engine="python", on_bad_lines="skip")
+# Load files (handles double-zipped CSV)
+outer_zip_path = glob.glob("*.zip")[0]
+with zipfile.ZipFile(outer_zip_path, "r") as outer_z:
+    inner_name = outer_z.namelist()[0]
+    inner_bytes = outer_z.read(inner_name)
+    if inner_name.endswith(".zip"):
+        with zipfile.ZipFile(io.BytesIO(inner_bytes), "r") as inner_z:
+            csv_name = inner_z.namelist()[0]
+            sales = pd.read_csv(inner_z.open(csv_name), encoding="latin1")
+    else:
+        sales = pd.read_csv(io.BytesIO(inner_bytes), encoding="latin1")
+
 forecast = pd.read_excel("Predicted_Future_Sales (2).xlsx")
 
 st.sidebar.header("Filters")
