@@ -35,6 +35,8 @@ st.subheader("Future Sales Forecast")
 st.dataframe(forecast.head())
 
 st.success("Dashboard data loaded successfully!")
+st.write("Dataset Shape:", sales.shape)
+st.write("Forecast Data Shape:", forecast.shape)
 # Load cleaned CSV from ZIP file
 with zipfile.ZipFile("online retail cleaned.zip", "r") as z:
     csv_file = [f for f in z.namelist() if f.endswith(".csv")][0]
